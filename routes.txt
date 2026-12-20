@@ -1,0 +1,342 @@
+# Section   root(s)   +/-   ordered chain of references in the proof bodies.
+# 1,2,3 are the two theorems and Corollary 3. V supplies the external diameter
+# bound using the independent proof. A named root is a separate statement.
+2.3/3.2 23 + follow_solution progress_pair
+2.3/3.2 23 + follow_solution follow_next erase_tied_winner
+3.3 2 + Endpoint.comparison Endpoint.tied Endpoint.tied_tags
+4.1 123V + Dual.matching_construction Dual.build_layout Dual.Fresh.relabel
+4.2 123V + Dual.matching_construction Dual.layout_size_exact
+4.2 123V - Dual.matching_construction Dual.layout_size
+4.3 123V + Dual.build_layout Dual.paired_readings Dual.unique_strands
+4.3 123V + Dual.build_layout Dual.read_side
+4.4 123V + Dual.Layout.routes Dual.draw_board Dual.Drawing.board
+4.4 123V + Dual.Layout.routes Dual.draw_board Dual.Drawing.decode_track
+5.2/5.4 123V + Blocks.count_boundaries Blocks.last_iff Blocks.initial_union Blocks.same_order
+5.2/5.4 123V + Blocks.count_boundaries Blocks.last_iff Blocks.contiguous_both
+5.4 123V + Signed.paper_phases Signed.Legs.paper_read
+5.4 123V + Signed.paper_phases Signed.EndPiece.cost Signed.Chunk.cost Signed.SideBlock.elementary
+6.3 123 + PaperChord.Board.rank
+6.3 123 - PaperChord.Tour.circuit_nullity
+7 123V + Rauzy.Paper.from_diameter
+7 123V + Rauzy.Paper.preserve
+7 123 - Rauzy.Paper.independent
+7 V + Rauzy.Paper.independent
+8.2 123V + Promote.arm_projection Select.ends_of_no_arm Select.equal_tails_empty
+8.2 123V - Promote.arm_projection Select.ends_of_no_arm Select.outer_good
+8.2 123V + Promote.Shape.pick Promote.Shape.restore_irred Select.restore_irred Select.restrict_prefix
+8.2 123V + Promote.clear_one Promote.rev_five_short Promote.rev_five_labels Check.tagged_round PaperEntry.five_table
+8.2 123V + Promote.rev_five_labels Check.tagged_round Check.five_labels
+8.2 123V + Promote.rev_five_short Paper.literal_of_equiv
+8.2 123V - Promote.rev_five_short Paper.literal_return
+8.3/10.3 123V + Board.principal Board.restricts Promote.Shape.restore_irred Select.restrict_prefix
+8.4 123V + PaperChord.proposition25 Innermost.choose Innermost.restore Innermost.no_cross_interval Innermost.both_visits
+8.4 123V - PaperChord.proposition25 Innermost.choose Innermost.restore Innermost.safe_ok
+8.4 123V + Innermost.restore Innermost.crossing Innermost.conditional Innermost.six Innermost.classify
+8.4 123V + Junction.move_left PaperExchange.type41_all
+8.4 123V + Junction.move_right PaperExchange.type41_all
+9.1 123V + Seven.bases Seven.different Seven.four_terms
+9.1 123V + Seven.bases Seven.PairOn.agree
+9.1 123V + Seven.bases Seven.PairOn.representatives Seven.different
+9.1 123V + Seven.bases Seven.paper_core Seven.Fixed.select PaperExchange.graph77_forest
+9.1 123V + Seven.paper_core Seven.Fixed.Walk.paths
+9.1 123V - Seven.paper_core PaperExchange.seven_parity
+9.1 123V - Seven.Fixed.select PaperExchange.graph77_check
+9.2 123V + Seven.lemma19_2 Seven.opened_high Deletion.cycle_bound Deletion.count_lift Deletion.count Deletion.one_pair
+9.3 123V + Seven.lemma19_2 Seven.routes Seven.deletion Seven.common_deletion Seven.long_step Seven.fix_long
+9.3 123V - Seven.lemma19_2 Seven.delete_high
+9.4 123V + Seven.common_deletion Seven.Forest.outside_large Seven.Forest.half_sum
+9.4 123V + Seven.common_deletion Seven.fix_short
+9.4 123V + Seven.common_deletion ShortMerge.parameters ShortMerge.join
+9.5 123V + Seven.lemma19_2 Seven.separating_pair Seven.hidden_bridge Deletion.bridge Deletion.every_merge
+9.5 123V + Seven.Forest.subforest
+9.5 123V + Seven.Deletion.reflect
+9.5 123V + Seven.lemma19_2 Seven.routes Seven.contract Seven.lift_stage LiftBound.expand Restore.together
+9.5 123V + Seven.lemma19_2 Seven.routes LiftBound.short Rauzy.Path.lift
+9.5 123V + Seven.common_deletion Seven.long_step Seven.tree_step
+9.5 123V + Tail.prepare Paper.projection_moves
+9.5 123 - Seven.bounds
+9.5 Qwe.Rauzy.Seven.bounds_on_points + Seven.bounds LiftBound.realise
+9.5 Qwe.Rauzy.Seven.bounds_on_points + Seven.bounds LiftBound.short Rauzy.Path.lift
+9.5 Qwe.Rauzy.Seven.bounds_on_points + Seven.bounds LiftBound.expand Restore.together
+9.5 Qwe.Rauzy.Seven.bounds_on_points - Seven.bounds Cost.run_length
+9.5 Qwe.Rauzy.Seven.bounds_on_points - Seven.bounds Rauzy.Path.run_length
+9.5 123V - Seven.lemma19_2 Cost.run_length
+9.5 123V - Seven.lemma19_2 Rauzy.Path.run_length
+10.1 123V + Finite.from_projection Finite.below_four Select.small_assignment Select.third_inside Select.equal_tails_empty
+10.1 123V - Finite.below_four Entry.noSmallFailures
+10.2 123V + Select.no_arm Select.ends_of_no_arm Select.equal_tails_empty
+10.2 123V + Select.outer_good Select.outer_shortest
+10.2 123V + Select.outer_good Select.outer_reach
+10.2 123V + Select.outer_good Select.outer_first_three
+10.2 123V + Select.patches Select.agree Select.pinned
+10.2 123V + Select.extend Patches.best_lower Patches.compatible
+10.2 123V + Select.extend Patches.best_order
+10.2 123V + Select.witness Select.inner_connected Select.sufficient Select.near_head
+10.2 123V + Select.witness Select.special_irred Select.inner_connected Select.sufficient Select.heads_edge
+10.2 123V - Select.witness Select.inner_irred
+10.3 123V + Marked.paper_entry_path PaperEntry.clear_tails Promote.clear_round_trip Promote.clear_one Promote.rev_five_short Promote.rev_five_labels Check.tagged_round PaperEntry.five_table
+10.3 123V + PaperEntry.on_cycle PaperExchange.entryMoves
+10.3 123V + PaperEntry.six PaperEntry.six_table
+10.3 123 - PaperExchange.fourteen_step_bridge
+11.1 123V + PaperChord.first_five FiveTour.of_arm FiveTour.read_rank FiveTour.single_rank Tour.rank
+11.1 123V + PaperChord.trip Inner.cover
+11.1 123V + PaperChord.trip Inner.checked
+11.1 123V + PaperChord.trip TailSix.cover
+11.1 123V + PaperChord.trip TailSix.checked
+11.1 123V + PaperChord.single_chord
+11.1 123V + PaperChord.trip Inner.verify PaperExchange.Entry.travel_sound FiveLift.decompose
+11.2 123V + Move.active Plus.Spin.first_component Active.rotate
+11.3 123V + Groups.delete_empty Deletion.cycle_bound Deletion.count Deletion.one_pair
+11.3 123V + Groups.contract_one Deletion.cycle_bound Deletion.count Deletion.one_pair
+11.4 123V + Negative.noReturn_bound
+11.4 123V + Rauzy.noReturn_of_noEncounter Return.final_heads
+11.4 123V + Return.Solid.before Return.Solid.one_component Return.Solid.connected Blocks.inversion_graph
+11.4 123V + Return.Paper.absent Return.entry_cases
+11.4 123V + Return.Paper.absent Return.Paper.order_at_entry Return.Paper.lemma32
+11.4 123V + Return.Paper.absent Return.Paper.order_at_entry Blocks.opposite
+11.4 123V + Return.Paper.absent Return.Paper.negative_initial Return.Paper.internal_initial Return.Paper.bottom_last
+11.4 123V + Return.Paper.absent Return.Paper.negative_initial Return.Paper.top_initial
+11.4 123V + Return.Paper.absent Return.Paper.negative_initial Return.Paper.bottom_empty
+11.4 123V + Return.Paper.absent Return.Paper.witness Return.condition_of_initial
+11.4 123V - Return.Paper.absent Return.obstruction
+11.4 123V - Return.Paper.absent Return.condition_of_no_late
+11.4 123V + Return.Standardized.guard
+12 123V + Induced.lemma34 Induced.adjacent Solid.connected
+12 123V + Induced.lemma34 Induced.accessible Solid.connected
+12 123V + Induced.lemma34 Induced.Two.trace
+12 123V + Induced.lemma34 Induced.visible_center
+13.1 123V + Diagram.path_root_clear Diagram.top_root_clear Diagram.common_root_partner Diagram.root_start Diagram.parallel_tail Diagram.forced_last
+13.1 123V + Diagram.path_root_clear Diagram.top_root_clear Diagram.move_changes_start
+13.3 123V + Marked.small_rank Markers.Flow.solve Markers.Pending.solve Markers.Pending.advance Markers.Network.deliver Markers.Network.permute Markers.Reinsert.sortPrefix
+13.3 123V + Markers.Flow.solve Markers.Pending.solve Markers.Network.finish Markers.Network.permute
+13.3 123V + Markers.Pending.advance Markers.Matches.receive
+13.3 123V + Markers.Plan.flow Markers.Plan.travel
+13.3 123V - Markers.Pending.advance Markers.expose
+14.2 123V + Marked.order_after_transport Near.View.reverse Near.View.class_singleton Near.View.class_parallel Near.View.class_interval Near.View.noncrossing_equivalence
+14.2 123V + Near.View.noncrossing_equivalence Near.View.same_trans Near.View.same_pair
+14.2 123V + Marked.order_after_transport PaperChord.opposite_sides Innermost.restore Innermost.no_cross_interval Innermost.both_visits
+14.2 123V - Marked.order_after_transport PaperChord.opposite_sides Innermost.restore Innermost.safe_ok
+14.2 123V + PaperChord.grouped_cycles
+14.2 123V + Near.normal_root Near.normal_edges Near.root_half_two
+14.4 123V + Near.cycle_choices
+A.2 123 + Seven.Fixed.branch FiveLift.pair_sound FiveLift.decompose
+A.2 123 + Seven.Fixed.branch FiveLift.pair_sound FiveLift.same_class Five.component
+A.2 123 + PaperEntry.six PaperExchange.Entry.travel_sound FiveLift.sound FiveLift.pair_sound FiveLift.same_class Five.component
+A.2 123 + PaperChord.trip Inner.verify PaperExchange.Entry.travel_sound FiveLift.sound FiveLift.pair_sound FiveLift.same_class Five.component
+A.2 123 + Seven.Fixed.branch FiveLift.pair_sound FiveLift.Lifted.paths
+A.2 123 + PaperEntry.six FiveLift.sound FiveLift.pair_sound FiveLift.decompose
+A.2 123 + PaperEntry.six FiveLift.sound FiveLift.pair_sound FiveLift.Lifted.paths
+A.2 123 - Diagram.Numbered.exchange_edge
+A.2 123 - PaperExchange.finiteCheck23
+A.3 123 + Entry.checked6
+A.3 123 - Distance.entry_table
+A.4 123 + Local.allPass
+A.5 123 + Near.triple_forbidden TripleCheck.verified
+
+# Local arguments used inside the manuscript proofs.
+1 1 + Paper.system_bound boundary_reduction
+1 1 + common_restrict
+3.1 3V + Ordered.correct
+3.1 3V + Ordered.resources
+3.2 23 + Paper.accepting Paper.lemma7 Paper.changes RunCount.lemma9
+3.2 23 + Paper.accepting Paper.lemma7 Paper.segments
+3.3 2 + Paper.lemma8 Endpoint.Route.realize
+3.3 2 + Paper.lemma8 Endpoint.guide
+3.3 2 + Paper.lemma8 RunCount.lemma9
+4.1 123V + Dual.matching_construction Dual.preprocess Pre.sizes Pre.singleton_bound Pre.letter_paths Pre.ground Anchors.every_position
+4.1 123V + Dual.matching_construction Dual.preprocess Pre.minimum Pre.lift_solution
+4.1 123V + Dual.matching_construction Dual.preprocess Anchors.every_position Anchors.reduce_solves
+4.1 123V + Dual.build_layout Dual.letters_spec
+4.3 123V + Dual.build_layout Dual.read_side Fresh.Labels.along_edge
+4.3 123V + Dual.build_layout Dual.cut_paths Dual.splice
+4.3 123V + Dual.build_layout Dual.paired_readings Dual.orient_all
+4.4 123V + Dual.Layout.routes Dual.Drawing.decode_track
+5.3 123V + Signed.paper_balanced Path.derive first_block Signed.Block.trans
+5.3 123V + Signed.paper_balanced Signed.restore Signed.Piece.undo Signed.Visible.bound
+5.4 123V + Signed.paper_balanced Signed.Completion.paper_amortized
+5.4 123V + Move.paper_le Blocks.potential_filter
+6.3 123V + PaperChord.first_split Board.crossing Board.rank
+6.4 123V + Assembly.assemble Assembly.initial Negative.initial_bound Negative.Path.backward Negative.Move.backward
+6.5 123V + Assembly.assemble Assembly.past Assembly.bridge Assembly.outside Assembly.marked Assembly.unmarked Negative.noReturn_bound
+7 123V + Paper.assemble Rauzy.Paper.from_diameter Rauzy.Paper.preserve
+7 123 + Paper.assemble Rauzy.Paper.from_diameter
+8.2/9.2 123V + Seven.lemma19_2 Seven.Tail.prepare Seven.Tail.enter Seven.within_Q Promote.clear_both Promote.clear_one
+8.2/9.2 123V + Seven.lemma19_2 Seven.Tail.decrease Seven.Tail.exchange EightPairs.clear_named Seven.within_Q
+8.2 123V + Promote.clear_both Promote.clear_one Promote.rev_five_short Promote.rev_five_labels
+8.3 123V + Board.twist Chords.Diagram.pivot_pair Chords.Diagram.two_outer Chords.Diagram.fibre_bound
+8.3 123V + Board.twist Chords.Diagram.triple_regular Chords.Diagram.pivot_kernel Diagram.eliminate_row
+8.3 123V + Board.twist Chords.Diagram.triple_regular Chords.Diagram.pivot_kernel Diagram.regular_two
+8.4 123V + PaperChord.proposition25 Junction.step Junction.move_left Junction.left_path Junction.rep_left
+8.4 123V + PaperChord.proposition25 Innermost.restore Innermost.crossing Board.principal
+9.1 123V + Seven.bases Seven.paper_reduce_cost Seven.via_clear Promote.clear_both
+9.1 123V + Seven.bases Seven.via_clear Seven.paper_core Seven.Fixed.select
+9.5 123V + Seven.tree_step Seven.arrange_tree Seven.keep_second Seven.replace_one Coordinates.spare_at_two
+10.2 123V + Select.witness Select.assemble Select.patches Select.agree Select.pinned
+10.2 123V + Select.witness Select.assemble Select.extend Patches.best_lower Patches.compatible
+10.2 123V + Select.witness Select.assemble Select.extend Patches.best_order
+10.3 123V + PaperEntry.six PaperEntry.on_cycle PaperExchange.Entry.plan_sound PaperExchange.Entry.travel_sound
+10.3 123V + PaperEntry.six PaperEntry.on_cycle PaperEntry.sixTest PaperExchange.Entry.sixPlan PaperExchange.entryMoves
+10.3 123V + PaperEntry.six PaperEntry.on_cycle PaperEntry.sixTest PaperChord.Same
+10.3 123V - PaperEntry.six PaperExchange.fourteen_step_bridge
+10.3 123V + PaperEntry.six PaperEntry.on_cycle PaperEntry.Split.excludes
+10.3 123V - PaperEntry.clear_tails Promote.lifted
+10.3 123V + PaperEntry.clear_tails Promote.clear_round_trip Promote.clear_one Rauzy.Path.irred
+11.2 123V + Move.active Plus.Spin.first_component Active.fixed_order Active.rotate
+11.2 123V + Return.normalize Return.first_rotation
+11.2 123V + Return.normalize Return.seek Return.improve
+11.2 123V + Return.normalize Return.seek Return.maximal
+11.3 123V + Return.Paper.lemma32 Return.Paper.blocks Return.no_outside Return.boundary Return.Standard.reverse
+11.3 123V + Return.Paper.lemma32 Return.Paper.separated Return.Paper.groups Return.Paper.live
+11.3 123V + Return.Paper.lemma32 Groups.parallel_count Groups.contract_one Return.Paper.add_parallel
+11.3 123V + Return.Paper.lemma32 Groups.parallel_count Groups.contract_one Return.Paper.drop_bound Deletion.cycle_bound
+12 123V + Induced.lemma34 Induced.FrameOrder.trip Induced.direct Induced.lifted
+12 123V + Induced.lemma34 Induced.solution Induced.solution_snoc Induced.back_to_start
+13.1 123V + Marked.small_rank Cuts.encode Kit.contract Merge.contract Model.contract_irred
+13.3 123V + Paper.assemble Geometry.discharge small_size SmallSize.cost SmallSize.shorten
+13.3 123V + Markers.few Markers.Lift.travel SmallSize.shorten Assembly.Hops.bounded Assembly.Hops.shorten
+13.3 123V + Marked.small_rank Marked.nonparallel_small Marked.nonparallel_shared Count.resources Count.allocate Count.witnesses
+13.3 123V + Marked.small_rank Marked.nonparallel_shared Count.double
+13.3 123V + Markers.Observed.many Markers.Lift.round Markers.Lift.transferClosed
+13.4 123V + positive_bound onlyS_cost onlyS_exact Plus.shorten Plus.checkpoint Plain.Slides.shorten Plain.Slides.restrict
+13.4 123V - positive_bound Rauzy.Paper.lemma22
+13.4 123V - positive_bound Active.rotate
+13.5/14.1 123V + Near.Five.adjust_lists Near.Five.hub Near.Five.positive_projection Near.quick_expand
+13.5/14.1 123V + Near.Five.adjust_lists Near.Five.hub Near.Five.positive_projection Near.quick_star
+13.5/14.1 123V + Near.Five.adjust_lists Near.Five.apply_plan Near.Five.realize Near.quick_transfer
+14.1 123V + Marked.paper_lemma20 Near.uniform Near.lemma37_reduce head_chain
+14.2 123V + Near.clique_reduced View.no_end View.singleton
+14.2 123V + Marked.order_after_transport PaperChord.opposite_sides Innermost.restore
+14.2 123V + Marked.order_after_transport PaperChord.ordered PaperChord.no_exception PaperChord.forbidden PaperChord.crossing_info Innermost.both_visits
+14.2 123V + PaperChord.forbidden PaperChord.crossing_info Innermost.upper_position
+14.2 123V + PaperChord.forbidden PaperChord.crossing_info Innermost.lower_position
+14.2 123V + Marked.order_after_transport PaperChord.ordered PaperChord.no_exception PaperChord.forbidden Innermost.crossing Board.principal
+14.2 123V + PaperChord.forbidden Innermost.crossing Innermost.conditional Innermost.six Innermost.classify
+14.2 123V - PaperChord.forbidden CycleWalk.test_one
+14.3 123V + Near.Collect.collect Collect.empty_first Collect.preserve Collect.placement
+14.4 123V + Marked.paper_lemma20 Near.paper_pool Near.cycle_choices
+14.4 123V + Marked.lemma20_frame_using Inverse.excluded
+A.2 123V + FiveLift.same_class Five.component Five.separate
+A.2 123V + Panel.Context.initial Panel.Reading.parity
+A.2 123V + Panel.Context.initial Seven.Port.iff
+A.2 123V + Panel.Context.to_root Panel.Reading.parity
+A.2 123V + Panel.Context.to_root Seven.Port.iff
+A.3 123V - Entry.Distance.maxima
+A.3 Entry.Distance.entry_table + Entry.Distance.maxima Distance.exact_max Distance.reverse_bfs
+A.3 Entry.Distance.entry_table + Entry.Distance.maxima Distance.far6
+A.3 123V + Select.four Entry.finiteCheck29 Entry.checked6
+A.4 V + Local.allPass
+A.5 V + Near.triple_forbidden TripleCheck.verified
+A.5 123V + Near.triple_forbidden TripleCheck.incoming TripleCheck.second TripleCheck.verified
+A.5 123V + Near.triple_forbidden TripleCheck.second CycleWalk.test_one
+
+# Local checks added after reviewing the revised manuscript.
+6.1 123V + Linked.interleaved Win.interleaved Alternating.interleaving
+6.2 123V + Paper.round_valid
+13.5/14.1 123V + Near.Five.positive_projection Near.quick_star Near.spin Near.rotate
+A.2 123V + FiveLift.pair_sound FiveLift.decompose FiveLift.matched
+A.3 Entry.Distance.entry_table + Entry.Distance.maxima Distance.far4
+A.3 Entry.Distance.entry_table + Entry.Distance.maxima Distance.far5
+
+# Re-audit of the changed proof bodies. The section number identifies
+# the argument, even when the call site is in a later section.
+2.3/3.2 23V + Paper.lemma7 Paper.segments FollowPath.steps
+2.3/3.2 23V + Paper.lemma7 follow_solution follow_next keep_nonempty
+2.3/3.2 V + follow_solution follow_next erase_tied_winner
+3.1 3V + Ordered.compose Ordered.correct
+3.1 3V + Ordered.compose Ordered.resources
+4.3 123V + Dual.cut_root Dual.transfer_root
+4.3 123V + Dual.Pre.sizes Dual.Pre.singleton_bound Dual.Pre.letter_paths
+5.3 123V + Signed.paper_balanced Signed.paper_lemma12 Signed.schedule_of_one Signed.Derivation.finish
+5.3 123V + Signed.paper_lemma12 Signed.Move.piece Signed.Move.elementaryPiece Signed.Piece.single
+5.3 123V + Signed.paper_lemma12 Signed.SideBlock.piece Signed.TopBlock.piece Signed.Block.piece Signed.Piece.positive
+5.3 123V + Signed.paper_lemma12 Signed.SideBlock.piece Signed.TopBlock.piece Signed.Block.piece Signed.Piece.negative
+5.2/10.2 123V + Select.outer_reach Select.connected irred_iff_connected Signed.Blocks.inversion_graph Signed.Blocks.connected_iff Signed.Blocks.contiguous
+5.2/11.3 123V + Return.no_outside Select.connected irred_iff_connected Signed.Blocks.inversion_graph Signed.Blocks.connected_iff Signed.Blocks.contiguous
+5.2/11.3 123V + Return.Paper.live Select.connected irred_iff_connected Signed.Blocks.inversion_graph Signed.Blocks.connected_iff Signed.Blocks.contiguous
+5.2/11.3 123V + Return.Paper.Groups.compact Select.connected irred_iff_connected Signed.Blocks.inversion_graph Signed.Blocks.connected_iff Signed.Blocks.contiguous
+5.2/13.1 123V + Chains.Model.connected Select.connected irred_iff_connected Signed.Blocks.inversion_graph Signed.Blocks.connected_iff Signed.Blocks.contiguous
+6.2 PaperChord.Tour.Quotient.lift_and_read + PaperChord.Tour.Quotient.lift_state PaperChord.Tour.Quotient.expand_cycle PaperChord.Tour.lift_one PaperChord.Tour.splice
+6.2 PaperChord.Tour.Quotient.lift_and_read + PaperChord.Tour.Restoration.read_back Diagram.Reconstruct.unique
+6.2 123V - PaperChord.Tour.Quotient.lift_and_read
+6.2 123V + Promote.lifted Projection.Model.lift Rauzy.Path.lift
+6.2 123V + Promote.lifted Rauzy.Path.expand_irred Rauzy.Move.expand_irred Lift.win_irred
+6.2 123V + Rauzy.Paper.literal_return Rauzy.Paper.literal_of_equiv Rauzy.Paper.automorphism_order
+6.2 123V + Rauzy.Paper.round_valid Rauzy.Paper.laps_valid
+8.2 123V + Seven.lemma19_2 Seven.Tail.exchange EightPairs.enumerate_cut_arm EightPairs.opened_cycles EightPairs.root_neighbors
+8.2 123V + Seven.lemma19_2 Seven.Tail.exchange EightPairs.enumerate_cut_arm EightPairs.opened_cycles EightPairs.number_from_pair EightPairs.Whole.cover
+8.2 123V + Seven.lemma19_2 Seven.Tail.exchange EightPairs.enumerate_cut_arm EightPairs.opened_cycles EightPairs.number_from_pair EightPairs.two_numberings
+8.2 123V + Seven.lemma19_2 Seven.Tail.exchange EightPairs.enumerate_cut_arm EightPairs.Coordinates.restored EightPairs.Mono.admits
+8.2 123V + Seven.lemma19_2 Seven.Tail.exchange Seven.Tail.choose_pair
+8.2 123V - Seven.Tail.exchange EightPairs.number_eight_arm
+9.2 123V + Seven.lemma19_2 Seven.Hidden.open_pair EightPairs.enumerate_eight EightPairs.enumerate_cut EightPairs.opened_cycles EightPairs.root_neighbors
+9.2 123V + Seven.lemma19_2 Seven.Hidden.open_pair EightPairs.enumerate_eight EightPairs.enumerate_cut EightPairs.opened_cycles EightPairs.number_from_pair EightPairs.Whole.cover
+9.2 123V + Seven.lemma19_2 Seven.swap_candidate EightPairs.Coordinates.admissible EightPairs.Mono.candidate EightPairs.Mono.admits
+9.2 123V - Seven.Hidden.open_pair EightPairs.number_eight_candidate
+8.2/9.2 123V - EightPairs.number_eight_arm
+8.2/9.2 123V - EightPairs.number_eight_candidate
+A.2 123V + Seven.Tail.exchange EightPairs.Coordinates.exchange EightPairs.Coordinates.restored_irred EightPairs.omitted_last
+A.2 123V + Seven.swap_candidate EightPairs.Coordinates.exchange EightPairs.Coordinates.restored_irred EightPairs.omitted_last
+11.3 123V + Return.Paper.Groups.delete_empty Seven.Deletion.mu_mono Seven.Deletion.cycle_bound Seven.Deletion.count_lift
+11.3 123V + Return.Paper.Groups.delete_empty Seven.Deletion.mu_mono Seven.Deletion.cycle_bound Seven.Deletion.projected_blocks
+12 123V + Return.Paper.absent Return.Insertion.diagram
+12 123V + Return.Paper.absent Induced.lemma34 Induced.Diagram.start Return.Solid.whole
+12 123V + Induced.lemma34 Induced.solution Induced.solution_snoc Induced.Run.cost Induced.Run.measured
+12 123V + Induced.lemma34 Induced.solution Induced.solution_snoc Induced.before_pivot Induced.Burst.real
+12 123V + Induced.lemma34 Induced.solution Induced.solution_snoc Induced.back_to_start Induced.Burst.real
+12 123V + Induced.lemma34 Induced.Two.twice Induced.Two.trace
+13.2 123V + Near.transport Near.Transfers.expand_cost Near.Transfers.expand_go Near.Transfers.expand_step Near.Transfers.repeat_count
+13.2 123V + Near.Five.realize Near.quick_transfer Near.Transfers.expand_cost Near.Transfers.expand_go Near.Transfers.expand_step Near.Transfers.single
+13.2 123V + Near.Five.realize Near.quick_transfer Near.Transfers.expand_cost Near.Transfers.expand_go Near.Transfers.expand_step Near.Transfers.insert_count
+13.3 123V + Marked.Cuts.one Marked.Cuts.Code.interval_bound Shuffle.Interval.bound Shuffle.Plan.length
+13.3 123V + Marked.Cuts.one Marked.Cuts.Code.interval_bound Shuffle.Interval.bound Shuffle.Layout.length
+13.3 123V + Marked.Cuts.one Marked.Cuts.Code.interval_bound Shuffle.Interval.bound Shuffle.Interval.decode
+13.3 123V - Marked.Cuts.one Shuffle.Interval.marker_cost
+13.3 123V - Marked.Cuts.one Diagram.before_length
+13.3 123V - Shuffle.Interval.marker_cost
+13.5 123V - Near.lemma36_all
+14.1 123V - Near.lemma37_first
+14.1 Near.lemma37_first + Near.only_BC
+14.2 123V + Near.normal_root Near.normal_edges Near.root_half_two Near.inside
+14.3 123V + Near.Pivot.go_right Near.Pivot.leg
+14.3 123V + Near.Pivot.go_left Near.Pivot.leg
+14.4 123V + Marked.paper_lemma20 Near.paper_pool Near.cycle_choices Near.one_free_cycle
+
+# Syntax of all balanced pieces, including the converse used for reconstruction.
+5.3 123V + Signed.paper_balanced Signed.paper_lemma12 Signed.Pieces.toPaper Signed.piece_iff_paperPiece Signed.classify_piece
+5.3 123V + Signed.paper_balanced Signed.paper_lemma12 Signed.Pieces.toPaper Signed.IsRenaming.balanced
+5.3 123V + Signed.paper_balanced Signed.PaperPieces.certify Signed.PaperPiece.balanced
+5.3 123V + Signed.paper_balanced Signed.PaperPieces.certify Signed.piece_iff_paperPiece Signed.PaperPiece.piece Signed.RunPrefix.piece Signed.internal_free
+5.3 123V + Signed.paper_balanced Signed.PaperPieces.certify Signed.piece_iff_paperPiece Signed.PaperPiece.piece Signed.Move.elementaryPiece
+5.3 Signed.pieces_iff_paperPieces + Signed.Pieces.toPaper Signed.piece_iff_paperPiece
+5.3 Signed.pieces_iff_paperPieces + Signed.PaperPieces.certify Signed.piece_iff_paperPiece
+11.2 Return.Paper.inside_step + Return.Paper.position Return.Paper.rotate_prefix
+11.2 123V - Return.Paper.inside_step
+11.2 123V + Return.Standardized.inner Return.Cut.inner
+# The joins in section 4, the common positive argument and strict decrease.
+4.1 123V + Dual.Pre.letter_paths Dual.Pre.join_all
+4.3 123V + Dual.cut_paths Dual.splice Dual.contract
+4.3 123V + Dual.read_side Dual.lines Dual.splice
+7 123V + Rauzy.Paper.preserve Plain.Walk.ns Plain.preserve
+13.4 123V + onlyS_exact Plus.shorten Plus.checkpoint Plain.Slides.shorten
+8.4 123V + PaperChord.proposition25 PaperChord.Junction.solve PaperChord.Junction.step
+13.3 123V + Marked.small_rank Marked.Cuts.bounded
+14.2 123V + Marked.order_after_transport PaperChord.opposite_sides
+14.2 123V + Marked.order_after_transport PaperChord.ordered PaperChord.reduced_pair PaperChord.directions
+14.2 123V - PaperChord.general_order
+14.2 123V - PaperChord.pair
+3 3V + Model.membership Model.compile Model.compile_block Model.activation
+3 3V + Model.machine_program Model.verify_program Model.inspect_program
+3 3V + Model.parse_program Model.word_program Model.numeral_program
+3 3V + Model.cert_program
+3 3V + Model.execute_program Model.step_program Model.replace_program
+3 3V + Model.hardness Model.compose_program
+3 3V + Model.hardness Ordered.compose Ordered.correct
+3 3V + Model.reduction_program
+3 3V + Model.inspectOrdered_program Model.scan_program Model.count_program
+13.3 123V + Geometry.discharge Rauzy.small_size SmallSize.cost SmallSize.shorten
+13.3 123V + Marked.Claims.obligations Marked.small_rank Marked.Cuts.bounded
+13.4 123V + Plus.shorten Plus.Trace.initial Plus.init_top
+13.4 123V + Plus.shorten Plus.Trace.final Plus.last_checkpoint
+3 3V + Bit.Model.membership Bit.machine_sound
+3 3V + Bit.Model.hardness Bit.Model.compile Bit.Model.compile_block
+3 3V + Bit.Model.hardness Bit.Ordered.compose Bit.Ordered.resources

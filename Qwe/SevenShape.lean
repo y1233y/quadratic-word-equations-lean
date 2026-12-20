@@ -1,0 +1,144 @@
+import Qwe.SevenSwitch
+import Qwe.EightFrame
+
+/-! Transfer the two six-name witnesses to a numbered matching.
+A slot is replaced by the word on the corresponding directed edge.
+The same table works for both witnesses without adding any names. -/
+namespace Qwe.Rauzy.SixDisplays
+open Diagram
+
+variable {G : Frame} {k : Nat} {z : Nat → Point}
+
+private def liftPoint (z : Nat → Point) (p : Point) := z (p.getD (0,false)).1
+
+private def words (G : Frame) (z : Nat → Point) : Expansion :=
+  Expansion.labels fun i => ⟨Diagram.label (G.row (decide (i % 2 = 1))) (z i),[]⟩
+
+private theorem no_hidden (G : Frame) (z : Nat → Point) (g : Signed.Row) :
+    ((words G z).fill g).hidden = [] := by
+  rcases g with _|⟨⟨_|_,b⟩,_|_⟩ <;> first | rfl | cases b <;> rfl
+
+private def changeGap (G : Frame) (z : Nat → Point) (c : Cell) : Cell :=
+  {c with gap := ((words G z).fill c.gap).first}
+
+private def changeArc (G : Frame) (z : Nat → Point) (e : Arc) : Arc :=
+  (liftPoint z e.1,liftPoint z e.2.1,((words G z).fill e.2.2).first)
+
+private theorem expanded (G : Frame) (z : Nat → Point) (u : Row) :
+    expandRow (words G z) u = u.map (changeGap G z) := by
+  induction u with
+  | nil => rfl
+  | cons c u ih => simp [enlarge,no_hidden,ih,changeGap]
+
+private def relocate (z : Nat → Point) (m : Place) : Place := fun i b => liftPoint z (m i b)
+
+private theorem start (G : Frame) (z : Nat → Point) (m : Place) (r : Point) (u : Row) :
+    initial (relocate z m) (liftPoint z r) (u.map (changeGap G z)) =
+      liftPoint z (initial m r u) := by cases u <;> rfl
+
+private theorem arcs (G : Frame) (z : Nat → Point) (m : Place) (r : Point) (u : Row) :
+    gaps (relocate z m) (liftPoint z r) (u.map (changeGap G z)) =
+      (gaps m r u).map (changeArc G z) := by
+  induction u with
+  | nil => rfl
+  | cons c u ih =>
+    rw [List.map_cons,gaps,gaps,start,ih,List.map_append]
+    simp only [both,List.map_cons,List.map_nil,changeGap,changeArc,(words G z).reverse]
+    rw [Contents.rev,no_hidden]
+    rfl
+
+private theorem step (coord : EightPairs.Coordinates G 6 k z) (i : Nat) (lt : i < 12) :
+    partner (endpoints (G.row (decide (i % 2 = 1)))) (z i) = z (next k i) := by
+  by_cases even : i % 2 = 0
+  · have side : decide (i % 2 = 1) = false := by simp [even]
+    rw [side]
+    have eq : EightPairs.T i = next k i := by
+      simp [EightPairs.T,even,next,show i+1 ≠ 2*k by omega,show i+1 ≠ 12 by omega]
+    rw [←eq]
+    exact coord.top i lt
+  · have side : decide (i % 2 = 1) = true := decide_eq_true (by omega)
+    rw [side]
+    have eq : EightPairs.lower 6 k i = next k i := by
+      simp [EightPairs.lower,even,next,show i+1 = 12 ↔ i = 11 by omega]
+    rw [←eq]
+    exact coord.bottom i lt
+
+private theorem edge_mem (reg : Regular G) (rev : Reversible G)
+    (coord : EightPairs.Coordinates G 6 k z) (i : Nat) (lt : i < 12) :
+    (edge k i).map (changeArc G z) ⊆ G.row (decide (i % 2 = 1)) := by
+  let side := decide (i % 2 = 1)
+  obtain ⟨⟨a,b,g⟩,mem,eq⟩ := List.mem_map.mp ((reg.row_support side).mem_iff.mpr (coord.mem lt))
+  change a = z i at eq
+  subst a
+  have hit := Splice.partner_of_mem (reg.row_nodup side) mem
+  have eq : b = z (next k i) := hit.symm.trans (step coord i lt)
+  rw [eq] at mem
+  have fwd : (z i,z (next k i),Diagram.label (G.row side) (z i)) ∈ G.row side := by
+    rw [get_label (reg.row_nodup side) mem]
+    exact mem
+  intro e he
+  rcases List.mem_cons.mp he with rfl|he
+  · exact fwd
+  · rw [List.mem_singleton.mp he]
+    exact rev side fwd
+
+private theorem subset_row (reg : Regular G) (rev : Reversible G)
+    (coord : EightPairs.Coordinates G 6 k z) (s : Bool) :
+    ((frame k).row s).map (changeArc G z) ⊆ G.row s := by
+  let ids := if s then [1,3,5,7,9,11] else [0,2,4,6,8,10]
+  have eq : (frame k).row s = ids.flatMap (edge k) := by cases s <;> rfl
+  rw [eq]
+  intro a ha
+  obtain ⟨e,he,rfl⟩ := List.mem_map.mp ha
+  obtain ⟨i,hi,h⟩ := List.mem_flatMap.mp he
+  have valid : i < 12 ∧ decide (i % 2 = 1) = s := by
+    cases s <;> simp [ids] at hi <;> rcases hi with rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+  rw [←valid.2]
+  exact edge_mem reg rev coord i valid.1 (List.mem_map_of_mem h)
+
+/-- On a regular row the first endpoint fixes the entire directed arc. -/
+private theorem perm_of_sources {u v : List Arc} (nd : (v.map Prod.fst).Nodup)
+    (sub : u ⊆ v) (src : (u.map Prod.fst).Perm (v.map Prod.fst)) : u.Perm v := by
+  let f := fun a => (a,partner (endpoints v) a,Diagram.label v a)
+  have recovers (l : List Arc) (h : l ⊆ v) : (l.map Prod.fst).map f = l := by
+    rw [List.map_map]
+    refine (List.map_congr_left ?_).trans (List.map_id l)
+    rintro ⟨a,b,g⟩ mem
+    exact Prod.ext rfl (Prod.ext (Splice.partner_of_mem nd (h mem)) (get_label nd (h mem)))
+  have p := src.map f
+  rw [recovers u sub,recovers v (fun _ h => h)] at p
+  exact p
+
+private theorem row_perm (lo : 2 ≤ k) (hi : k ≤ 6) (reg : Regular G) (rev : Reversible G)
+    (coord : EightPairs.Coordinates G 6 k z) (s : Bool) :
+    (((frame k).row s).map (changeArc G z)).Perm (G.row s) := by
+  apply perm_of_sources (reg.row_nodup s) (subset_row reg rev coord s)
+  have p := ((regular k lo hi).row_support s).map (liftPoint z)
+  rw [points,List.map_map] at p
+  rw [List.map_map]
+  rw [List.map_map] at p
+  exact p.trans (coord.points.trans (reg.row_support s).symm)
+
+theorem shape (lo : 2 ≤ k) (hi : k ≤ 6) (reg : Regular G) (rev : Reversible G)
+    (coord : EightPairs.Coordinates G 6 k z) :
+    ∃ D, ∀ b : Bool, ∃ m, Displays G m (restored D k b) ∧
+      blank (restored D k b) = blank (witness k b) ∧
+      names (restored D k b).1 = [1,2,3,4,5,6] := by
+  refine ⟨words G z,fun b => ⟨relocate z (place k b),?_,?_,?_⟩⟩
+  · have d := (verified k lo hi b).display
+    have root : G.root = liftPoint z (frame k).root := coord.root.symm
+    constructor
+    · rw [root]
+      simp only [restored,expandState,expanded,start,d.meet]
+    · rw [root]
+      simp only [restored,expandState,expanded,arcs]
+      exact (d.top.map _).trans (row_perm lo hi reg rev coord false)
+    · rw [root]
+      simp only [restored,expandState,expanded,arcs]
+      exact (d.bottom.map _).trans (row_perm lo hi reg rev coord true)
+  · simp only [blank,restored,expandState,expanded,List.map_map]
+    rfl
+  · simp only [restored,expandState,expanded,names,List.map_map]
+    rfl
+
+end Qwe.Rauzy.SixDisplays

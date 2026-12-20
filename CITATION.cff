@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the accompanying paper and identify the version of the code you used."
+type: software
+title: "Lean 4 formalization for Quadratic Word Equation is NP-complete"
+authors:
+  - family-names: "Yonemoto"
+    given-names: "Yuki"
+    affiliation: "Kyushu University"
+version: "0.1.0"
+license: Apache-2.0
+keywords:
+  - word equations
+  - computational complexity
+  - Lean 4
+  - formal verification
+repository-code: "https://github.com/y1233y/quadratic-word-equations-lean"
