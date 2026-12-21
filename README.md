@@ -1,6 +1,6 @@
 # Quadratic Word Equation is NP-complete
 
-Lean 4 formalization accompanying Yuki Yonemoto’s paper *Quadratic Word Equation is NP-complete*.
+Lean 4 formalization accompanying Yuki Yonemoto’s paper [*Quadratic Word Equation is NP-complete*](paper.pdf) (PDF, 71 pages).
 
 A word equation is quadratic when each variable occurs at most twice in total. The central result is a polynomial bound on the length of an accepting Nielsen path. A verifier can check the path without writing down a potentially much longer solution.
 
@@ -43,4 +43,4 @@ Each result reports its axiom dependencies. See [GUIDE.md](GUIDE.md) for the ind
 
 Yuki Yonemoto directed the research and selected the results and proofs for the paper. OpenAI Codex developed mathematical arguments and wrote and ran the Lean development and computational checks. The paper’s AI Usage Disclosure describes the use of Codex and Anthropic Claude during the research and preparation of the manuscript.
 
-The code and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE). The paper is distributed separately. Citation metadata is in [CITATION.cff](CITATION.cff).
+The code and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE). This license does not cover the paper. Citation metadata is in [CITATION.cff](CITATION.cff).
